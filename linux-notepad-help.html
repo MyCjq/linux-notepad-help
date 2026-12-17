@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", sans-serif;
+    color: #222;
+  }
+  body.dark {
+  background: #1c1c1c;
+  color: #eee;
+}
+body.dark .sidebar {
+  background: #2b2b2b;
+}
+body.dark .sidebar button {
+  background: #40c0ff;
+  color: #111;
+  border-color: #444;
+}
+body.dark .sidebar button:hover {
+  background: #66ccff;
+}
+body.dark .sidebar button.active-btn {
+  background: #22a8e8;
+}
+body.dark .search-card {
+  background: #252525;
+  border-color: #383838;
+}
+body.dark .search-card input {
+  background: #1e1e1e;
+  border-color: #444;
+  color: #eee;
+}
+body.dark .search-tip {
+  color: #aaa;
+}
+  .layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    background: #eee;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+
+  }
+
+  .sidebar button {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #00a4df;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .sidebar button:hover {
+    scale(0.95);
+    background: #0088c9;
+  }
+
+  .content {
+    padding: 24px;
+  }
+
+  /* 顶部搜索卡片 */
+  .search-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+  .search-card label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .search-card input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  .search-card input:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+  }
+
+  .search-tip {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #666;
+  }
+
+  .page {
+    display: none;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  mark {
+    background: #ffe58f;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <div class="sidebar">
+    <button onclick="show('page1')">开始使用</button>
+      <button onclick="show('page2')">基础操作</button>
+    <button onclick="show('page3')">快捷键</button>
+      <button onclick="show('page4')">查找与替换</button>
+      <button onclick="show('page5')">格式与显示</button>
+      <button onclick="show('page6')">打印</button>
+      <button onclick="show('page7')">高级功能</button>      <button onclick="show('page8')">常见问题</button>
+
+  </div>
+
+  <div class="content">
+    <!-- 顶部搜索卡片 -->
+    <div class="search-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <label for="searchInput">搜索帮助内容</label>
+    <label>
+      <input type="checkbox" id="themeToggle"> 深色
+    </label>
+  </div>
+  <input
+    id="searchInput"
+    type="text"
+    placeholder="输入关键词，例如：保存、查找、打印"
+    oninput="searchHelp()"
+  >
+  <p class="search-tip" id="searchTip">输入关键词后，会自动高亮匹配内容。</p>
+</div>
+
+    <div id="page1" class="page active">
+  <h1>开始使用</h1>
+
+  <p>
+    欢迎使用 <strong>Linux-Notepad</strong>。这是一款运行在 Linux 系统上的
+    轻量级文本编辑器，界面布局和操作方式参考 Windows 10 记事本，
+    适合日常记录、文本整理、代码片段查看、日志编辑和简单文档处理。
+  </p>
+
+  <p>
+    Linux-Notepad 是独立开发的个人学习项目，与微软公司无关，
+    不属于微软产品，也不应与微软记事本混淆。
+  </p>
+
+  <h2>快速开始</h2>
+  <ol>
+    <li>
+      <strong>新建文档：</strong>
+      点击“文件”菜单中的“新建”，即可创建一个空白文本。
+    </li>
+    <li>
+      <strong>输入文字：</strong>
+      在中间的编辑区域直接输入、粘贴或修改内容。
+    </li>
+    <li>
+      <strong>打开文件：</strong>
+      点击“文件”菜单中的“打开”，选择需要编辑的文本文件。
+    </li>
+    <li>
+      <strong>保存文件：</strong>
+      点击“文件”菜单中的“保存”，或按
+      <kbd>Ctrl + S</kbd> 保存当前内容。
+    </li>
+    <li>
+      <strong>另存为：</strong>
+      点击“文件”菜单中的“另存为”，可以选择新的文件名、保存位置和编码。
+    </li>
+    <li>
+      <strong>查找文字：</strong>
+      按 <kbd>Ctrl + F</kbd> 打开查找窗口，输入关键词后可以查找下一个或上一个匹配项。
+    </li>
+    <li>
+      <strong>替换文字：</strong>
+      按 <kbd>Ctrl + H</kbd> 打开替换窗口，可以替换单个匹配项或全部匹配项。
+    </li>
+    <li>
+      <strong>转到指定行：</strong>
+      按 <kbd>Ctrl + G</kbd>，输入行号后即可跳转到对应位置。
+    </li>
+    <li>
+      <strong>打印文档：</strong>
+      点击“文件”菜单中的“打印”，将文本发送到系统打印服务。
+    </li>
+    <li>
+      <strong>使用 Bing 搜索：</strong>
+      选中一段文字后，在右键菜单中选择“使用 Bing 搜索”，
+      即可在浏览器中搜索选中的内容。
+    </li>
+  </ol>
+
+  <h2>界面说明</h2>
+  <p>Linux-Notepad 的主界面主要由以下部分组成：</p>
+
+  <ul>
+    <li>
+      <strong>顶部菜单栏：</strong>
+      包含“文件”“编辑”“格式”“查看”“帮助”等常用菜单。
+    </li>
+    <li>
+      <strong>文本编辑区域：</strong>
+      用于显示、输入和修改文档内容。
+    </li>
+    <li>
+      <strong>滚动条：</strong>
+      当内容超过当前窗口显示范围时，可以上下或左右查看文本。
+    </li>
+    <li>
+      <strong>状态栏：</strong>
+      用于显示光标位置、行数、列数、字符数量、编码和换行格式等信息。
+    </li>
+  </ul>
+
+  <h2>当前功能状态</h2>
+  <p>
+    本项目仍在持续开发中。部分功能已经可以使用，但查找、替换、
+    高亮显示、打印排版、自定义文档格式等功能可能还没有完全完善。
+  </p>
+
+  <ul>
+    <li>已经实现的功能可以直接使用。</li>
+    <li>正在开发的功能可能存在界面、快捷键或处理结果上的变化。</li>
+    <li>如果遇到错误、闪退、文本乱码或功能不符合预期，
+      可以前往 GitHub 仓库提交 Issue 或反馈问题。</li>
+  </ul>
+
+  <h2>使用建议</h2>
+  <ul>
+    <li>重要内容修改后，请及时保存。</li>
+    <li>如果文件包含中文，建议使用 UTF-8 编码保存。</li>
+    <li>查找和替换前，建议先确认是否需要区分大小写。</li>
+    <li>打印前可以先检查文本内容、页边距和换行格式。</li>
+    <li>如果需要保留文字颜色、标签或其他扩展信息，
+      可以使用项目提供的自定义文档格式。</li>
+  </ul>
+
+  <h2>反馈与帮助</h2>
+  <p>
+    发现问题、提出建议或希望增加新功能，请访问项目的 GitHub 仓库。
+    更多操作说明、快捷键和常见问题，可以查看左侧的帮助栏目。
+  </p>
+</div>
+
+    <div id="page2" class="page">
+  <h1>基础操作</h1>
+
+  <p>
+    Linux-Notepad 的基础操作与 Windows 记事本基本一致，
+    适合习惯传统文本编辑器操作方式的用户。
+  </p>
+
+  <h2>新建、打开与保存</h2>
+  <ul>
+    <li>
+      <strong>新建文档：</strong>
+      点击“文件”菜单中的“新建”，即可创建一个空白文档。
+    </li>
+    <li>
+      <strong>打开文件：</strong>
+      点击“文件”菜单中的“打开”，选择需要编辑的文本文件，
+      文件内容就会显示在编辑区域中。
+    </li>
+    <li>
+      <strong>保存文件：</strong>
+      编辑完成后，点击“文件”菜单中的“保存”，
+      或按 <kbd>Ctrl + S</kbd> 保存当前内容。
+    </li>
+    <li>
+      <strong>另存为：</strong>
+      点击“文件”菜单中的“另存为”，
+      或按 <kbd>Ctrl + Shift + S</kbd>，
+      可以选择新的文件名、保存位置和文件编码。
+    </li>
+  </ul>
+
+  <h2>文本编辑</h2>
+  <p>
+    在编辑区域中可以直接输入、删除、插入或修改文字。
+    常用编辑操作及其快捷键如下：
+  </p>
+
+  <ul>
+    <li><kbd>Ctrl + Z</kbd>：撤销上一步操作</li>
+    <li><kbd>Ctrl + Y</kbd>：重做操作</li>
+    <li><kbd>Ctrl + X</kbd>：剪切选中的文字</li>
+    <li><kbd>Ctrl + C</kbd>：复制选中的文字</li>
+    <li><kbd>Ctrl + V</kbd>：粘贴剪贴板中的内容</li>
+    <li><kbd>Ctrl + A</kbd>：全选当前文档中的文字</li>
+  </ul>
+
+  <h2>自动换行</h2>
+  <p>
+    如果不希望长文本在窗口边缘自动换行，可以打开“格式”菜单，
+    取消勾选“自动换行”。关闭后，超出窗口宽度的内容会通过横向滚动条查看。
+  </p>
+
+  <p>
+    自动换行只影响文字的显示方式，不会改变文件中实际的换行符。
+  </p>
+</div>
+
+    <div id="page3" class="page">
+      <h1>快捷键</h1>
+      <p>正如Windows记事本，它提供的快捷键有：</p>
+      <ul>
+  <li><kbd>Ctrl + Z</kbd>：撤销</li>
+  <li><kbd>Ctrl + Y</kbd>：重做</li>
+  <li><kbd>Ctrl + X</kbd>：剪切</li>
+  <li><kbd>Ctrl + C</kbd>：复制</li>
+  <li><kbd>Ctrl + V</kbd>：粘贴</li>
+  <li><kbd>Ctrl + A</kbd>：全选</li>
+  <li><kbd>Ctrl + S</kbd>：保存</li>
+  <li><kbd>Ctrl + Shift + S</kbd>：另存为</li>
+  <li><kbd>Ctrl + F</kbd>：查找</li>
+  <li><kbd>Ctrl + H</kbd>：替换</li>
+  <li><kbd>Ctrl + G</kbd>：转到指定行</li>
+  <li><kbd>Ctrl + N</kbd>：新建文档</li>
+  <li><kbd>Ctrl + O</kbd>：打开文件</li>
+  <li><kbd>Ctrl + P</kbd>：打印</li>
+  <li><kbd>Ctrl + +</kbd>：放大文字</li>
+  <li><kbd>Ctrl + -</kbd>：缩小文字</li>
+  <li><kbd>Ctrl + 0</kbd>：恢复默认缩放</li>
+  <li><kbd>Alt + F4</kbd>：关闭记事本窗口</li>
+  <li><kbd>F5</kbd>：插入当前时间和日期</li>
+</ul>
+
+    </div>
+    <div id="page4" class="page">
+      <h1>查找与替换</h1>
+      <p>Linux-Notepad的功能尚未成熟，在完成之后将与Windows记事本的使用方式基本一致。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const toggle = document.getElementById("themeToggle");
+  toggle.onchange = () => {
+  document.body.classList.toggle("dark");
+  };
+  let currentPage = "page1";
+
+  function show(id) {
+    currentPage = id;
+
+    document.querySelectorAll(".page").forEach(page => {
+      page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    searchHelp();
+  }
+
+  function clearHighlight(element) {
+    element.querySelectorAll("mark").forEach(mark => {
+      const parent = mark.parentNode;
+      parent.replaceChild(document.createTextNode(mark.textContent), mark);
+      parent.normalize();
+    });
+  }
+
+  function highlightText(element, keyword) {
+    if (!keyword) return;
+
+    const walker = document.createTreeWalker(
+      element,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          if (!node.nodeValue.trim()) {
+            return NodeFilter.FILTER_REJECT;
+          }
+
+          return node.parentNode.closest("script, style")
+            ? NodeFilter.FILTER_REJECT
+            : NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+
+    const textNodes = [];
+    let node;
+
+    while ((node = walker.nextNode())) {
+      textNodes.push(node);
+    }
+
+    const lowerKeyword = keyword.toLowerCase();
+
+    textNodes.forEach(textNode => {
+      const text = textNode.nodeValue;
+      const lowerText = text.toLowerCase();
+      const fragment = document.createDocumentFragment();
+
+      let index = 0;
+
+      while (index < text.length) {
+        const matchIndex = lowerText.indexOf(lowerKeyword, index);
+
+        if (matchIndex === -1) {
+          fragment.appendChild(
+            document.createTextNode(text.slice(index))
+          );
+          break;
+        }
+
+        if (matchIndex > index) {
+          fragment.appendChild(
+            document.createTextNode(text.slice(index, matchIndex))
+          );
+        }
+
+        const mark = document.createElement("mark");
+        mark.textContent = text.slice(
+          matchIndex,
+          matchIndex + keyword.length
+        );
+        fragment.appendChild(mark);
+
+        index = matchIndex + keyword.length;
+      }
+
+      textNode.parentNode.replaceChild(fragment, textNode);
+    });
+  }
+
+  function searchHelp() {
+    const input = document.getElementById("searchInput");
+    const tip = document.getElementById("searchTip");
+    const keyword = input.value.trim();
+
+    document.querySelectorAll(".page").forEach(page => {
+      clearHighlight(page);
+    });
+
+    if (!keyword) {
+      tip.textContent = "输入关键词后，会自动高亮匹配内容。";
+      return;
+    }
+
+    const currentPageElement = document.getElementById(currentPage);
+    const text = currentPageElement.innerText.toLowerCase();
+
+    if (text.includes(keyword.toLowerCase())) {
+      highlightText(currentPageElement, keyword);
+      tip.textContent = `已在当前页面找到：${keyword}`;
+    } else {
+      tip.textContent = `当前页面没有找到：${keyword}`;
+    }
+  }
+</script>
+
+</body>
+</html>
